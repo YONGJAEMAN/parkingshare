@@ -1,0 +1,157 @@
+:root {
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --accent: #0057d9;
+  --muted: #6b7280;
+  --host-bg: #fffbf0;
+  --driver-bg: #f0fbff;
+}
+html,
+body,
+#__next {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: #0f172a;
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial;
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.header {
+  background: linear-gradient(90deg, #fff, #f8fafc);
+  box-shadow: 0 1px 0 rgba(16, 24, 40, 0.04);
+  padding: 12px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.brand {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 18px;
+}
+.nav {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+.card {
+  background: var(--card);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 6px 18px rgba(16, 24, 40, 0.06);
+  margin-bottom: 12px;
+}
+.hero-row {
+  display: flex;
+  gap: 12;
+  align-items: center;
+}
+.hero-driver {
+  background: linear-gradient(90deg, var(--driver-bg), #ffffff);
+  border: 1px solid rgba(0, 87, 217, 0.06);
+}
+.hero-host {
+  background: linear-gradient(90deg, var(--host-bg), #fff);
+  border: 1px solid rgba(6, 182, 212, 0.06);
+}
+.list-item {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #fff, #fbfdff);
+  box-shadow: 0 2px 6px rgba(2, 6, 23, 0.04);
+}
+.list-item + .list-item {
+  margin-top: 10px;
+}
+.button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: 600;
+}
+.tab-button {
+  background: #e6eef8;
+  color: #0f172a;
+  border-radius: 8px;
+  padding: 8px 10px;
+  border: none;
+}
+.tab-button.active {
+  background: var(--accent);
+  color: white;
+}
+.small {
+  font-size: 13px;
+  color: var(--muted);
+}
+.input,
+textarea,
+select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #e6eef8;
+  background: white;
+}
+.form-row {
+  margin-bottom: 10px;
+}
+.map-embed {
+  width: 100%;
+  height: 300px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.footer {
+  padding: 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 20px;
+}
+@media (min-width: 900px) {
+  .container {
+    max-width: 980px;
+  }
+}
+
+/* Mobile-friendly tweaks */
+:root{
+  --touch-min:48px;
+}
+button, .button, .tab-button {
+  min-height: 44px;
+  min-width: 44px;
+}
+.input:focus, textarea:focus, select:focus, button:focus {
+  outline: 3px solid rgba(0,87,217,0.12);
+  outline-offset: 2px;
+}
+/* Stack action buttons on very small screens */
+@media (max-width:420px){
+  .map-embed{height:220px}
+  .card > div[style*="display:flex"]{flex-direction:column}
+  .button{width:100%}
+  .tab-button{flex:1}
+}

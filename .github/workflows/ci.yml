@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Use Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+
+    - name: Install dependencies
+      run: npm ci
+      working-directory: ./
+
+    - name: Build
+      run: npm run build
+      working-directory: ./
+
+    - name: Upload build artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: next-build
+        path: .next
+
+  backup-db:
+    runs-on: ubuntu-latest
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Archive local DB
+      run: |
+        mkdir -p artifacts
+        if [ -f data/db.json ]; then cp data/db.json artifacts/db.json; fi
+        if [ -f data/dev.db ]; then cp data/dev.db artifacts/dev.db; fi
+
+    - name: Upload DB artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: db-backup
+        path: artifacts
